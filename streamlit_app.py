@@ -193,6 +193,10 @@ with st.sidebar:
     if st.button("Начало", use_container_width=True):
         go_home()
         st.rerun()
+    if st.button("📘 Справка: промени и несъответствия", use_container_width=True):
+        ss.view = "info"
+        ss.quiz = None
+        st.rerun()
     for s in SECTIONS:
         best = ss.best.get(s["id"])
         label = f"{s['n']} · {s['title']}" + (f"  ({best}%)" if best is not None else "")
@@ -233,6 +237,8 @@ def view_home():
                 start_quiz("Пробен изпит", random.sample(pool, int(n)), "exam", "exam")
                 st.rerun()
 
+    st.caption("📘 Промените в нормативната уредба, несъответствията в ДТПА и по-новите международни насоки са описани в „Справка“ в страничната лента.")
+
     st.markdown("#### Упражнения по раздели")
     st.caption("Веднага след всеки отговор виждате дали е верен, обяснение и източник. "
                "Всеки опит тегли различни случайни въпроси – броя избирате в страничната лента.")
@@ -261,6 +267,19 @@ def view_home():
         "анатомия и физиология. Учебно помагало – при разминаване важи актуалният нормативен текст.</div>",
         unsafe_allow_html=True,
     )
+
+
+# ---------- справка ----------
+def view_info():
+    st.markdown('<div class="band"></div>', unsafe_allow_html=True)
+    info = APP_DIR / "spravka.md"
+    if info.exists():
+        st.markdown(info.read_text(encoding="utf-8"))
+    else:
+        st.info("Файлът spravka.md липсва в папката на приложението.")
+    if st.button("← Към разделите"):
+        go_home()
+        st.rerun()
 
 
 # ---------- тест ----------
@@ -424,5 +443,7 @@ if ss.view == "quiz" and ss.quiz:
     view_quiz()
 elif ss.view == "results" and ss.quiz:
     view_results()
+elif ss.view == "info":
+    view_info()
 else:
     view_home()
