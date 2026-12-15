@@ -416,7 +416,11 @@ def view_results():
         start_quiz(qz["title"] + " – грешни", [(it["sid"], it["qi"]) for it, _ in wrong], "practice", "retry")
         st.rerun()
     if b2.button("Нов опит", use_container_width=True):
-        start_quiz(qz["title"], [(it["sid"], it["qi"]) for it in items], qz["mode"], qz["key"])
+        if qz["key"] in BY_ID:  # упражнение по раздел – нови случайни въпроси
+            pairs = section_pairs(BY_ID[qz["key"]])
+        else:
+            pairs = [(it["sid"], it["qi"]) for it in items]
+        start_quiz(qz["title"], pairs, qz["mode"], qz["key"])
         st.rerun()
     if b3.button("Към разделите", use_container_width=True):
         go_home()
